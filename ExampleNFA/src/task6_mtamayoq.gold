@@ -1,0 +1,68 @@
+using gold.structures.automaton.*
+using gold.visualization.automaton.*
+
+procedure main(args:String[]) begin
+
+    Q := {
+        "I","L","OP","NEG","P_i","P_f",
+
+        "AND1","OR1",
+        "IMP1","CON1",
+        "EQ1","EQ2",
+        "NAND1","NAND2"
+    }
+
+    Σ := {
+        'p','q','r','s',
+        '(' , ')',
+        '&','|','!','=','<','>','0'
+    }
+
+    q := "I"
+    F := {"L","P_f"}
+
+    Δ := ⟦
+
+        ⟦"I",'p',"L"⟧, ⟦"I",'q',"L"⟧,
+        ⟦"I",'r',"L"⟧, ⟦"I",'s',"L"⟧,
+        ⟦"I",'(',"P_i"⟧,
+        ⟦"I",'!',"NEG"⟧,
+
+        ⟦"NEG",'p',"L"⟧, ⟦"NEG",'q',"L"⟧,
+        ⟦"NEG",'r',"L"⟧, ⟦"NEG",'s',"L"⟧,
+        ⟦"NEG",'(',"P_i"⟧,
+
+        ⟦"L",'&',"AND1"⟧,
+        ⟦"AND1",'&',"OP"⟧,
+
+        ⟦"L",'|',"OR1"⟧,
+        ⟦"OR1",'|',"OP"⟧,
+
+        ⟦"L",'|',"NAND1"⟧,
+        ⟦"NAND1",'>' ,"NAND2"⟧,
+        ⟦"NAND2",'0' ,"OP"⟧,
+
+        ⟦"L",'=' ,"IMP1"⟧,
+        ⟦"IMP1",'>' ,"OP"⟧,
+
+        ⟦"L",'<' ,"CON1"⟧,
+        ⟦"CON1",'=' ,"OP"⟧,
+
+        ⟦"L",'<' ,"EQ1"⟧,
+        ⟦"EQ1",'=' ,"EQ2"⟧,
+        ⟦"EQ2",'>' ,"OP"⟧,
+
+        ⟦"OP",'p',"L"⟧, ⟦"OP",'q',"L"⟧,
+        ⟦"OP",'r',"L"⟧, ⟦"OP",'s',"L"⟧,
+        ⟦"OP",'(',"P_i"⟧,
+        ⟦"OP",'!',"NEG"⟧,
+
+  
+        ⟦"L",')',"P_f"⟧
+    ⟧
+
+    A := GNondeterministicAutomaton(Q, Σ, q, F, Δ)
+    GAutomataFrame.show(A)
+
+end
+

@@ -1,0 +1,16 @@
+using gold.structures.automaton.*
+using gold.visualization.automaton.*
+
+procedure main(args:String[]) begin
+	Q:= {"O","W", "Z", "A", "B", "C"}
+	Σ:= {'a','b'}
+	q:= "O"
+	F:={"C", "Z"}
+	Δ:=⟦⟦"O",'λ',"A"⟧,⟦"O",'λ',"W"⟧,
+		⟦"A",'a',"A"⟧,⟦"A",'a',"B"⟧,⟦"A",'b',"A"⟧,⟦"B",'a',"C"⟧,
+		⟦"B",'b',"A"⟧, ⟦"C",'λ',"A"⟧, ⟦"W",'a',"W"⟧,
+		⟦"W",'b',"Z"⟧, ⟦"Z",'a',"Z"⟧, ⟦"Z",'b',"Z"⟧, ⟦"W",'b',"W"⟧⟧
+	A := GNondeterministicAutomaton(Q, Σ, q, F, Δ)
+	GAutomataFrame.show(A)
+
+end
